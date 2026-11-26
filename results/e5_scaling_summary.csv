@@ -1,0 +1,36 @@
+config,n,m,time,nodes,solved,runs
+B&C (symmetry + SA bound),6,2,0.0042845000280067325,1.0,3,3
+B&C (symmetry + SA bound),8,2,0.036763374926522374,9.0,3,3
+B&C (symmetry + SA bound),10,3,0.22318654204718769,57.0,3,3
+B&C (symmetry + SA bound),12,3,0.05009675002656877,5.0,3,3
+B&C (symmetry + SA bound),14,4,1.3535009160405025,165.0,3,3
+B&C (symmetry + SA bound),16,4,2.7705479169962928,257.0,3,3
+B&C (symmetry + SA bound),18,5,6.217465625028126,347.0,3,3
+B&C (symmetry + SA bound),20,5,25.63119754206855,951.0,3,3
+B&C (symmetry + SA bound),25,7,300.0432963339845,3288.0,0,3
+B&C (symmetry + SA bound),30,8,300.078754582908,1935.0,0,3
+Penalty SA only,6,2,1.4837441249983385,0.0,0,3
+Penalty SA only,8,2,1.4518300839699805,0.0,0,3
+Penalty SA only,10,3,1.5796371250180528,0.0,0,3
+Penalty SA only,12,3,1.552507417043671,0.0,0,3
+Penalty SA only,14,4,1.6838844999438152,0.0,0,3
+Penalty SA only,16,4,1.7031762090045959,0.0,0,3
+Penalty SA only,18,5,1.8051039159763604,0.0,0,3
+Penalty SA only,20,5,1.8503675829852,0.0,0,3
+Penalty SA only,25,7,2.227771500009112,0.0,0,3
+Penalty SA only,30,8,2.360939582926221,0.0,0,3
+B&C (no initial bound),6,2,0.007128499913960695,1.0,3,3
+B&C (no initial bound),8,2,0.04260545806027949,9.0,3,3
+B&C (no initial bound),10,3,0.2808416250627488,63.0,3,3
+B&C (no initial bound),12,3,0.058940415969118476,5.0,3,3
+B&C (no initial bound),14,4,1.832198916003108,167.0,3,3
+B&C (no symmetry breaking),6,2,0.01271504198666662,3.0,3,3
+B&C (no symmetry breaking),8,2,0.06418333400506526,21.0,3,3
+B&C (no symmetry breaking),10,3,0.766361040994525,245.0,3,3
+B&C (no symmetry breaking),12,3,0.2357043749652803,51.0,3,3
+B&C (no symmetry breaking),14,4,9.180398916010745,1049.0,3,3
+HiGHS MILP + lazy (9),6,2,0.01084029208868742,0.0,3,3
+HiGHS MILP + lazy (9),8,2,0.19029100006446242,0.0,3,3
+HiGHS MILP + lazy (9),10,3,0.3745439579943195,0.0,3,3
+HiGHS MILP + lazy (9),12,3,0.7712996669579297,0.0,3,3
+HiGHS MILP + lazy (9),14,4,2.7935753751080483,0.0,3,3

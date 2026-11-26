@@ -1,0 +1,48 @@
+[E5] scaling
+   n=6 seed=0: B&C optimal 328.0 LB=328.0 0.0s nodes=1; SA 328
+   n=6 seed=1: B&C optimal 293.0 LB=293.0 0.0s nodes=1; SA 293
+   n=6 seed=2: B&C optimal 258.0 LB=258.0 0.0s nodes=1; SA 258
+   n=8 seed=0: B&C optimal 375.0 LB=375.0 0.0s nodes=13; SA 375
+   n=8 seed=1: B&C optimal 297.0 LB=297.0 0.0s nodes=1; SA 297
+   n=8 seed=2: B&C optimal 300.0 LB=300.0 0.0s nodes=9; SA 300
+   n=10 seed=0: B&C optimal 474.0 LB=474.0 0.4s nodes=131; SA 474
+   n=10 seed=1: B&C optimal 389.0 LB=389.0 0.2s nodes=57; SA 389
+   n=10 seed=2: B&C optimal 349.0 LB=349.0 0.0s nodes=1; SA 349
+   n=12 seed=0: B&C optimal 418.0 LB=418.0 0.0s nodes=5; SA 418
+   n=12 seed=1: B&C optimal 410.0 LB=410.0 0.2s nodes=31; SA 410
+   n=12 seed=2: B&C optimal 368.0 LB=368.0 0.1s nodes=5; SA 368
+   n=14 seed=0: B&C optimal 533.0 LB=533.0 2.0s nodes=277; SA 533
+   n=14 seed=1: B&C optimal 469.0 LB=469.0 0.5s nodes=65; SA 469
+   n=14 seed=2: B&C optimal 439.0 LB=439.0 1.4s nodes=165; SA 439
+   n=16 seed=0: B&C optimal 520.0 LB=520.0 2.8s nodes=257; SA 520
+   n=16 seed=1: B&C optimal 496.0 LB=496.0 3.6s nodes=401; SA 496
+   n=16 seed=2: B&C optimal 475.0 LB=475.0 1.6s nodes=157; SA 475
+   n=18 seed=0: B&C optimal 602.0 LB=602.0 4.0s nodes=237; SA 602
+   n=18 seed=1: B&C optimal 565.0 LB=565.0 6.2s nodes=347; SA 565
+   n=18 seed=2: B&C optimal 545.0 LB=545.0 26.0s nodes=1665; SA 545
+   n=20 seed=0: B&C optimal 639.0 LB=639.0 71.0s nodes=2287; SA 639
+   n=20 seed=1: B&C optimal 581.0 LB=581.0 7.0s nodes=337; SA 581
+   n=20 seed=2: B&C optimal 531.0 LB=531.0 25.6s nodes=951; SA 531
+   n=25 seed=0: B&C time_limit 770.0 LB=727.8 300.1s nodes=3207; SA 770
+   n=25 seed=1: B&C time_limit 723.0 LB=705.6 300.0s nodes=3288; SA 723
+   n=25 seed=2: B&C time_limit 652.0 LB=612.6 300.0s nodes=3302; SA 652
+   n=30 seed=0: B&C time_limit 862.0 LB=784.2 300.1s nodes=2245; SA 862
+   n=30 seed=1: B&C time_limit 840.0 LB=776.4 300.3s nodes=1628; SA 840
+   n=30 seed=2: B&C time_limit 729.0 LB=662.7 300.1s nodes=1935; SA 729
+done in 2092s
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();

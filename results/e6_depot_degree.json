@@ -1,0 +1,48 @@
+{
+  "instance": "rand-n10-m4-s0: n=10 customers, m=4 vehicles, Q=25, q(Vc)=40, tightness=0.40",
+  "literal_7_15": {
+    "obj": 401,
+    "routes": [
+      [
+        1,
+        8,
+        9,
+        3,
+        5,
+        4
+      ],
+      [
+        7,
+        6,
+        2,
+        10
+      ],
+      [],
+      []
+    ],
+    "idle_vehicles": 2
+  },
+  "with_8prime": {
+    "obj": 447,
+    "routes": [
+      [
+        1,
+        8,
+        7,
+        6
+      ],
+      [
+        2
+      ],
+      [
+        4,
+        5,
+        3,
+        9
+      ],
+      [
+        10
+      ]
+    ]
+  }
+}

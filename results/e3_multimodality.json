@@ -1,0 +1,22 @@
+{
+  "opt": 533.0,
+  "ls": {
+    "runs": 200,
+    "feasible": 200,
+    "distinct_local_optima": 11,
+    "hit_global": 125,
+    "mean": 540.565,
+    "worst": 681.0,
+    "mean_gap_pct": 1.4193245778611734,
+    "mean_time_s": 0.005820622085011564,
+    "mean_improving_moves": 25.805
+  },
+  "sa": {
+    "runs": 30,
+    "hit_global": 30,
+    "mean": 533.0,
+    "worst": 533.0,
+    "mean_gap_pct": 0.0,
+    "mean_time_s": 0.43465491247285776
+  }
+}

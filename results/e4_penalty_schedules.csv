@@ -1,0 +1,4 @@
+schedule,runs,found_feasible,hit_optimum,mean_best_cost,mean_gap_pct,mean_final_violation
+fixed r = 0.1 (too soft),20,20,5,545.25,2.3,10.4
+fixed r = 1e4 (too hard),20,20,20,533.0,0.0,0.0
+"SUMT r0=0.1, x10",20,20,20,533.0,0.0,0.0

@@ -1,0 +1,106 @@
+n,m,seed,config,time,nodes,status,obj,lb,gap_to_best_lb_pct,exact_status
+6,2,0,B&C (symmetry + SA bound),1.6373797500273213,1,optimal,328.0,328.0,,
+6,2,0,Penalty SA only,1.6330952499993145,0,heuristic,328,,0.0,optimal
+6,2,0,B&C (no initial bound),0.007128499913960695,1,optimal,328,328,,
+6,2,0,B&C (no symmetry breaking),1.63598404196091,1,optimal,328.0,328.0,,
+6,2,0,HiGHS MILP + lazy (9),0.016405458911322057,,optimal,328.0,,,
+6,2,1,B&C (symmetry + SA bound),1.4794099590508267,1,optimal,293.0,293.0,,
+6,2,1,Penalty SA only,1.4757884590653703,0,heuristic,293,,0.0,optimal
+6,2,1,B&C (no initial bound),0.007711666985414922,2,optimal,293,293,,
+6,2,1,B&C (no symmetry breaking),1.4885035010520369,3,optimal,293.0,293.0,,
+6,2,1,HiGHS MILP + lazy (9),0.005439375061541796,,optimal,293.0,,,
+6,2,2,B&C (symmetry + SA bound),1.4882415420142934,1,optimal,258.0,258.0,,
+6,2,2,Penalty SA only,1.4837441249983385,0,heuristic,258,,0.0,optimal
+6,2,2,B&C (no initial bound),0.00498087506275624,1,optimal,258,258,,
+6,2,2,B&C (no symmetry breaking),1.5005705419462174,3,optimal,258.0,258.0,,
+6,2,2,HiGHS MILP + lazy (9),0.01084029208868742,,optimal,258.0,,,
+8,2,0,B&C (symmetry + SA bound),1.4775570830097422,13,optimal,375.0,375.0,,
+8,2,0,Penalty SA only,1.4407937080832198,0,heuristic,375,,0.0,optimal
+8,2,0,B&C (no initial bound),0.04260545806027949,13,optimal,375,375,,
+8,2,0,B&C (no symmetry breaking),1.504977042088285,21,optimal,375.0,375.0,,
+8,2,0,HiGHS MILP + lazy (9),0.30539062491152436,,optimal,375.0,,,
+8,2,1,B&C (symmetry + SA bound),1.459030417026952,1,optimal,297.0,297.0,,
+8,2,1,Penalty SA only,1.4518300839699805,0,heuristic,297,,0.0,optimal
+8,2,1,B&C (no initial bound),0.013596666976809502,2,optimal,297,297,,
+8,2,1,B&C (no symmetry breaking),1.4627713758964092,3,optimal,297.0,297.0,,
+8,2,1,HiGHS MILP + lazy (9),0.0193412919761613,,optimal,297.0,,,
+8,2,2,B&C (symmetry + SA bound),1.6195359590929002,9,optimal,300.0,300.0,,
+8,2,2,Penalty SA only,1.5698750000447035,0,heuristic,300,,0.0,optimal
+8,2,2,B&C (no initial bound),0.052817707997746766,9,optimal,300,300,,
+8,2,2,B&C (no symmetry breaking),1.6373370001092553,21,optimal,300.0,300.0,,
+8,2,2,HiGHS MILP + lazy (9),0.19029100006446242,,optimal,300.0,,,
+10,3,0,B&C (symmetry + SA bound),1.9834114579716697,131,optimal,474.0,474.0,,
+10,3,0,Penalty SA only,1.5859510829905048,0,heuristic,474,,0.0,optimal
+10,3,0,B&C (no initial bound),0.4361194169614464,133,optimal,474,474,,
+10,3,0,B&C (no symmetry breaking),2.75949399988167,357,optimal,474.0,474.0,,
+10,3,0,HiGHS MILP + lazy (9),1.438182165962644,,optimal,474.0,,,
+10,3,1,B&C (symmetry + SA bound),1.8028236670652404,57,optimal,389.0,389.0,,
+10,3,1,Penalty SA only,1.5796371250180528,0,heuristic,389,,0.0,optimal
+10,3,1,B&C (no initial bound),0.2808416250627488,63,optimal,389,389,,
+10,3,1,B&C (no symmetry breaking),2.3459981660125777,245,optimal,389.0,389.0,,
+10,3,1,HiGHS MILP + lazy (9),0.3745439579943195,,optimal,389.0,,,
+10,3,2,B&C (symmetry + SA bound),1.5631174580194056,1,optimal,349.0,349.0,,
+10,3,2,Penalty SA only,1.5453813750064,0,heuristic,349,,0.0,optimal
+10,3,2,B&C (no initial bound),0.018990374985150993,1,optimal,349,349,,
+10,3,2,B&C (no symmetry breaking),1.6052845829399303,5,optimal,349.0,349.0,,
+10,3,2,HiGHS MILP + lazy (9),0.03895241708960384,,optimal,349.0,,,
+12,3,0,B&C (symmetry + SA bound),1.6006298761349171,5,optimal,418.0,418.0,,
+12,3,0,Penalty SA only,1.5536970840767026,0,heuristic,418,,0.0,optimal
+12,3,0,B&C (no initial bound),0.058940415969118476,5,optimal,418,418,,
+12,3,0,B&C (no symmetry breaking),1.747711209114641,33,optimal,418.0,418.0,,
+12,3,0,HiGHS MILP + lazy (9),0.2698664159979671,,optimal,418.0,,,
+12,3,1,B&C (symmetry + SA bound),1.7649372500600293,31,optimal,410.0,410.0,,
+12,3,1,Penalty SA only,1.552507417043671,0,heuristic,410,,0.0,optimal
+12,3,1,B&C (no initial bound),0.2939159160014242,31,optimal,410,410,,
+12,3,1,B&C (no symmetry breaking),2.504001041990705,177,optimal,410.0,410.0,,
+12,3,1,HiGHS MILP + lazy (9),2.11563420901075,,optimal,410.0,,,
+12,3,2,B&C (symmetry + SA bound),1.555748459068127,5,optimal,368.0,368.0,,
+12,3,2,Penalty SA only,1.5056517090415582,0,heuristic,368,,0.0,optimal
+12,3,2,B&C (no initial bound),0.05449558305554092,5,optimal,368,368,,
+12,3,2,B&C (no symmetry breaking),1.7413560840068385,51,optimal,368.0,368.0,,
+12,3,2,HiGHS MILP + lazy (9),0.7712996669579297,,optimal,368.0,,,
+14,4,0,B&C (symmetry + SA bound),3.6436845420394093,277,optimal,533.0,533.0,,
+14,4,0,Penalty SA only,1.6864321670727804,0,heuristic,533,,0.0,optimal
+14,4,0,B&C (no initial bound),2.1168341250158846,281,optimal,533,533,,
+14,4,0,B&C (no symmetry breaking),41.11315000010654,4081,optimal,533.0,533.0,,
+14,4,0,HiGHS MILP + lazy (9),12.45006566599477,,optimal,533.0,,,
+14,4,1,B&C (symmetry + SA bound),2.1966175420675427,65,optimal,469.0,469.0,,
+14,4,1,Penalty SA only,1.6625097090145573,0,heuristic,469,,0.0,optimal
+14,4,1,B&C (no initial bound),1.3125386249739677,73,optimal,469,469,,
+14,4,1,B&C (no symmetry breaking),4.761714708991349,387,optimal,469.0,469.0,,
+14,4,1,HiGHS MILP + lazy (9),2.7935753751080483,,optimal,469.0,,,
+14,4,2,B&C (symmetry + SA bound),3.0373854159843177,165,optimal,439.0,439.0,,
+14,4,2,Penalty SA only,1.6838844999438152,0,heuristic,439,,0.0,optimal
+14,4,2,B&C (no initial bound),1.832198916003108,167,optimal,439,439,,
+14,4,2,B&C (no symmetry breaking),10.86428341595456,1049,optimal,439.0,439.0,,
+14,4,2,HiGHS MILP + lazy (9),2.0675672499928623,,optimal,439.0,,,
+16,4,0,B&C (symmetry + SA bound),4.473724126000889,257,optimal,520.0,520.0,,
+16,4,0,Penalty SA only,1.7031762090045959,0,heuristic,520,,0.0,optimal
+16,4,1,B&C (symmetry + SA bound),5.282749458914623,401,optimal,496.0,496.0,,
+16,4,1,Penalty SA only,1.7169200839707628,0,heuristic,496,,0.0,optimal
+16,4,2,B&C (symmetry + SA bound),3.2675892509287223,157,optimal,475.0,475.0,,
+16,4,2,Penalty SA only,1.6560087919933721,0,heuristic,475,,0.0,optimal
+18,5,0,B&C (symmetry + SA bound),5.8843393760034814,237,optimal,602.0,602.0,,
+18,5,0,Penalty SA only,1.8636315839830786,0,heuristic,602,,0.0,optimal
+18,5,1,B&C (symmetry + SA bound),7.990426082978956,347,optimal,565.0,565.0,,
+18,5,1,Penalty SA only,1.7729604579508305,0,heuristic,565,,0.0,optimal
+18,5,2,B&C (symmetry + SA bound),27.847565124975517,1665,optimal,545.0,545.0,,
+18,5,2,Penalty SA only,1.8051039159763604,0,heuristic,545,,0.0,optimal
+20,5,0,B&C (symmetry + SA bound),72.85416004096624,2287,optimal,639.0,639.0,,
+20,5,0,Penalty SA only,1.8503675829852,0,heuristic,639,,0.0,optimal
+20,5,1,B&C (symmetry + SA bound),8.889528374071233,337,optimal,581.0,581.0,,
+20,5,1,Penalty SA only,1.8734669160330668,0,heuristic,581,,0.0,optimal
+20,5,2,B&C (symmetry + SA bound),27.4673576670466,951,optimal,531.0,531.0,,
+20,5,2,Penalty SA only,1.8361601249780506,0,heuristic,531,,0.0,optimal
+25,7,0,B&C (symmetry + SA bound),302.25695045804605,3207,time_limit,770.0,727.7801879699248,,
+25,7,0,Penalty SA only,2.170031207962893,0,heuristic,770,,5.483,time_limit
+25,7,1,B&C (symmetry + SA bound),302.27073258301243,3288,time_limit,723.0,705.5993179880646,,
+25,7,1,Penalty SA only,2.227771500009112,0,heuristic,723,,2.407,time_limit
+25,7,2,B&C (symmetry + SA bound),302.3522870839806,3302,time_limit,652.0,612.6294988361074,,
+25,7,2,Penalty SA only,2.3089907499961555,0,heuristic,652,,6.038,time_limit
+30,8,0,B&C (symmetry + SA bound),302.4447602079017,2245,time_limit,862.0,784.2005291005291,,
+30,8,0,Penalty SA only,2.3660056249937043,0,heuristic,862,,9.025,time_limit
+30,8,1,B&C (symmetry + SA bound),302.6574979160214,1628,time_limit,840.0,776.3608762522332,,
+30,8,1,Penalty SA only,2.3301475000334904,0,heuristic,840,,7.576,time_limit
+30,8,2,B&C (symmetry + SA bound),302.41253758291714,1935,time_limit,729.0,662.697855917667,,
+30,8,2,Penalty SA only,2.360939582926221,0,heuristic,729,,9.095,time_limit

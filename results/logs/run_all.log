@@ -1,0 +1,50 @@
+[E1] main instance n=14 m=4
+   {"bc_no_heuristic_ub": {"obj": 533, "nodes": 281, "time": 2.080712625058368}, "bc_no_symmetry": {"obj": 533.0, "status": "optimal", "nodes": 4081, "time": 37.21323654206935}, "highs_milp_lazy": {"obj": 533.0, "status": "optimal", "rounds": 9, "time": 12.141789874993265}, "brute_force": {"obj": 533, "time": 1.277921042055823}}
+[E2] non-convexity check
+[E3] multimodality / initial guess
+[E4] exterior-penalty parameter study
+[E5] scaling
+   n=6 seed=0: B&C optimal 328.0 LB=328.0 0.0s nodes=1; SA 328
+   n=6 seed=1: B&C optimal 293.0 LB=293.0 0.0s nodes=1; SA 293
+   n=6 seed=2: B&C optimal 258.0 LB=258.0 0.0s nodes=1; SA 258
+   n=8 seed=0: B&C optimal 375.0 LB=375.0 0.0s nodes=13; SA 375
+   n=8 seed=1: B&C optimal 297.0 LB=297.0 0.0s nodes=1; SA 297
+   n=8 seed=2: B&C optimal 300.0 LB=300.0 0.0s nodes=9; SA 300
+   n=10 seed=0: B&C optimal 474.0 LB=474.0 0.4s nodes=131; SA 474
+   n=10 seed=1: B&C optimal 389.0 LB=389.0 0.2s nodes=57; SA 389
+   n=10 seed=2: B&C optimal 349.0 LB=349.0 0.0s nodes=1; SA 349
+   n=12 seed=0: B&C optimal 418.0 LB=418.0 0.0s nodes=5; SA 418
+   n=12 seed=1: B&C optimal 410.0 LB=410.0 0.2s nodes=31; SA 410
+   n=12 seed=2: B&C optimal 368.0 LB=368.0 0.1s nodes=5; SA 368
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/kerushanisivaneswaran/vehicle-routing-problem/experiments/run_all.py", line 248, in <module>
+    main()
+    ~~~~^^
+  File "/Users/kerushanisivaneswaran/vehicle-routing-problem/experiments/run_all.py", line 243, in main
+    exp_scaling([6, 8, 10, 12, 14, 16, 18, 20, 25, 30], [0, 1, 2])
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kerushanisivaneswaran/vehicle-routing-problem/experiments/run_all.py", line 198, in exp_scaling
+    write_csv("e5_scaling_raw.csv", raw)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kerushanisivaneswaran/vehicle-routing-problem/experiments/run_all.py", line 43, in write_csv
+    with open(OUT / name, "w", newline="") as f:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+OSError: [Errno 28] No space left on device: '/Users/kerushanisivaneswaran/vehicle-routing-problem/results/e5_scaling_raw.csv'
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
+HighsMipSolverData::transformNewIntegerFeasibleSolution tmpSolver.run();
