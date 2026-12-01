@@ -1,14 +1,17 @@
 """Heuristics for the CVRP with exactly m non-empty routes.
 
-* clarke_wright      - classic savings construction (initial upper bound).
-* local_search       - steepest-descent analogue on a discrete neighbourhood
-                       (relocate / swap / 2-opt / 2-opt*); converges to a LOCAL
-                       optimum that depends on the initial guess.
-* penalty_sa         - simulated annealing on the exterior-penalty function
-                           P(s; r) = cost(s) + r * sum_k max(0, load_k - Q)^2
-                       (quadratic loss, Lecture 17). As in SUMT, r is increased
-                       geometrically between outer iterations, and each
-                       outer iteration is warm-started from the previous one.
+* random_solution  - random initial solution (capacity NOT enforced).
+* local_search     - first-improvement descent on a discrete neighbourhood
+                     (relocate / swap / 2-opt / 2-opt*); converges to a LOCAL
+                     optimum that depends on the initial guess.
+* penalty_sa       - simulated annealing on the exterior-penalty function
+                         P(s; r) = cost(s) + r * sum_k max(0, load_k - Q)^2
+                     (quadratic loss, Lecture 17). As in SUMT, r is increased
+                     geometrically between outer iterations, and each
+                     outer iteration is warm-started from the previous one.
+
+penalty_sa provides the initial upper bound for branch-and-cut and is the
+subject of the multimodality / initial-guess experiments.
 """
 from __future__ import annotations
 
@@ -50,45 +53,7 @@ def is_feasible(routes: Routes, inst: Instance) -> bool:
             and cust == list(range(1, inst.n + 1)) and violation(routes, inst) == 0)
 
 
-# ---------------------------------------------------------------- construction
-def clarke_wright(inst: Instance) -> Routes | None:
-    """Parallel savings algorithm, merging until exactly m routes remain.
-    Returns None if capacity prevents reaching m routes."""
-    n, d, q, Q = inst.n, inst.d, inst.demand, inst.Q
-    routes = {i: [i] for i in range(1, n + 1)}
-    owner = {i: i for i in range(1, n + 1)}
-    load = {i: int(q[i]) for i in range(1, n + 1)}
-    savings = sorted(((d[0, i] + d[0, j] - d[i, j], i, j)
-                      for i in range(1, n + 1) for j in range(i + 1, n + 1)), reverse=True)
-    for s, i, j in savings:
-        if len(routes) <= inst.m:
-            break
-        ri, rj = owner[i], owner[j]
-        if ri == rj or load[ri] + load[rj] > Q:
-            continue
-        A, B = routes[ri], routes[rj]
-        # i and j must be route endpoints; orient so A ends with i and B starts with j
-        if A[-1] != i:
-            if A[0] == i:
-                A = A[::-1]
-            else:
-                continue
-        if B[0] != j:
-            if B[-1] == j:
-                B = B[::-1]
-            else:
-                continue
-        merged = A + B
-        routes[ri] = merged
-        load[ri] += load[rj]
-        del routes[rj], load[rj]
-        for c in B:
-            owner[c] = ri
-    if len(routes) != inst.m:
-        return None
-    return [list(r) for r in routes.values()]
-
-
+# ---------------------------------------------------------------- initial guess
 def random_solution(inst: Instance, rng: np.random.Generator) -> Routes:
     """Random giant tour cut into m non-empty pieces (capacity NOT enforced)."""
     perm = list(rng.permutation(np.arange(1, inst.n + 1)))

@@ -1,21 +1,20 @@
 """Command-line entry point.
 
     python -m vrp.solve --n 12 --m 3 --seed 0
-    python -m vrp.solve --file A-n32-k5.vrp --time-limit 600
+    python -m vrp.solve --n 14 --m 4 --time-limit 600 --plot routes.png
 """
 from __future__ import annotations
 
 import argparse
 
-from .instance import generate_random, load_cvrplib
+from .instance import generate_random
 from .model import ThreeIndexCVRP
 from .branch_and_cut import solve_exact
-from .heuristics import clarke_wright, penalty_sa, total_cost
+from .heuristics import penalty_sa
 
 
 def main():
     ap = argparse.ArgumentParser(description="Exact branch-and-cut for the three-index CVRP (7)-(15)")
-    ap.add_argument("--file", help="CVRPLIB .vrp file (EUC_2D)")
     ap.add_argument("--n", type=int, default=12)
     ap.add_argument("--m", type=int, default=3)
     ap.add_argument("--seed", type=int, default=0)
@@ -25,13 +24,11 @@ def main():
     ap.add_argument("--plot", help="save a route plot to this PNG path")
     a = ap.parse_args()
 
-    inst = load_cvrplib(a.file) if a.file else generate_random(a.n, a.m, seed=a.seed)
+    inst = generate_random(a.n, a.m, seed=a.seed)
     print(inst.summary())
     M = ThreeIndexCVRP(inst, depot_degree=not a.literal, symmetry_breaking=not a.no_symmetry)
     for k, v in M.size_report().items():
         print(f"  {k:40s} {v}")
-    cw = clarke_wright(inst)
-    print(f"Clarke-Wright: {total_cost(cw, inst.d) if cw else 'no m-route solution'}")
     sa = penalty_sa(inst, seed=a.seed)
     print(f"Penalty SA:    {sa.cost} ({sa.time:.1f}s)")
     res = solve_exact(M, heuristic_routes=sa.routes, time_limit=a.time_limit, verbose=True)

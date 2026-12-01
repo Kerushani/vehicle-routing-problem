@@ -1,4 +1,4 @@
-"""CVRP instance data: generation, loading (CVRPLIB format) and basic helpers.
+"""CVRP instance data: generation and basic helpers.
 
 Notation follows Baldacci, Toth & Vigo (2010), Sect. 2:
     V  = {0, ..., n}   vertex set, 0 is the depot
@@ -10,7 +10,6 @@ Notation follows Baldacci, Toth & Vigo (2010), Sect. 2:
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from pathlib import Path
 
 import numpy as np
 
@@ -83,52 +82,3 @@ def generate_random(n: int, m: int, seed: int = 0, tightness: float = 0.85,
             demand = np.concatenate([[0], q])
             return Instance(f"rand-n{n}-m{m}-s{seed}", coords, demand, Q, m)
     raise RuntimeError("could not generate a feasible instance")
-
-
-def load_cvrplib(path: str | Path, m: int | None = None) -> Instance:
-    """Load a CVRPLIB/TSPLIB .vrp file (EUC_2D only). Vehicle count m is
-    read from the name (e.g. A-n32-k5 -> 5) unless given explicitly."""
-    path = Path(path)
-    lines = path.read_text().splitlines()
-    header: dict[str, str] = {}
-    coords: dict[int, tuple[float, float]] = {}
-    dem: dict[int, int] = {}
-    depot_id = 1
-    section = None
-    for raw in lines:
-        line = raw.strip()
-        if not line:
-            continue
-        up = line.upper()
-        if up.startswith("NODE_COORD_SECTION"):
-            section = "coord"; continue
-        if up.startswith("DEMAND_SECTION"):
-            section = "demand"; continue
-        if up.startswith("DEPOT_SECTION"):
-            section = "depot"; continue
-        if up.startswith("EOF"):
-            break
-        if section is None and ":" in line:
-            k, v = line.split(":", 1)
-            header[k.strip().upper()] = v.strip()
-            continue
-        parts = line.split()
-        if section == "coord":
-            coords[int(parts[0])] = (float(parts[1]), float(parts[2]))
-        elif section == "demand":
-            dem[int(parts[0])] = int(parts[1])
-        elif section == "depot":
-            if int(parts[0]) > 0:
-                depot_id = int(parts[0])
-    if header.get("EDGE_WEIGHT_TYPE", "EUC_2D") != "EUC_2D":
-        raise ValueError("only EUC_2D instances are supported")
-    ids = [depot_id] + [i for i in sorted(coords) if i != depot_id]
-    name = header.get("NAME", path.stem)
-    if m is None:
-        import re
-        mm = re.search(r"-k(\d+)", name)
-        if not mm:
-            raise ValueError("vehicle count m not found in name; pass m explicitly")
-        m = int(mm.group(1))
-    return Instance(name, np.array([coords[i] for i in ids]), np.array([dem[i] for i in ids]),
-                    int(header["CAPACITY"]), m)

@@ -18,9 +18,8 @@ import numpy as np
 from vrp.instance import generate_random
 from vrp.model import ThreeIndexCVRP
 from vrp.branch_and_cut import solve_exact
-from vrp.heuristics import (clarke_wright, penalty_sa, local_search, random_solution,
-                            total_cost, is_feasible)
-from vrp.verification import brute_force, milp_lazy
+from vrp.heuristics import penalty_sa, local_search, random_solution, total_cost, is_feasible
+from vrp.verification import brute_force
 from vrp import plotting as P
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,8 +50,6 @@ def exp_main(n=14, m=4, seed=0):
     M = ThreeIndexCVRP(inst)
     res = {"instance": inst.summary(), "coords": inst.coords, "demand": inst.demand, "Q": inst.Q,
            "size": M.size_report()}
-    cw = clarke_wright(inst)
-    res["clarke_wright"] = total_cost(cw, inst.d) if cw else None
     sa = penalty_sa(inst, seed=0)
     res["sa"] = {"cost": sa.cost, "time": sa.time}
 
@@ -72,8 +69,6 @@ def exp_main(n=14, m=4, seed=0):
     bc_lit = solve_exact(M_lit, time_limit=600)
     res["bc_literal_7_15"] = {"obj": bc_lit.obj, "status": bc_lit.status, "routes": bc_lit.routes,
                               "time": bc_lit.time, "verify": M_lit.verify(bc_lit.z)}
-    mv, ms, mr, mt = milp_lazy(M, time_limit=600)
-    res["highs_milp_lazy"] = {"obj": mv, "status": ms, "rounds": mr, "time": mt}
     t = time.perf_counter(); bf = brute_force(inst)
     res["brute_force"] = {"obj": bf, "time": time.perf_counter() - t}
     dump("e1_main.json", res)
@@ -84,7 +79,7 @@ def exp_main(n=14, m=4, seed=0):
     if bc_lit.routes:
         P.plot_routes(inst, [r for r in bc_lit.routes], f"Literal (7)-(15) without (8'): cost {bc_lit.obj:g}",
                       FIG / "e1_routes_literal.png")
-    print("  ", json.dumps({k: res[k] for k in ["bc_no_heuristic_ub", "bc_no_symmetry", "highs_milp_lazy",
+    print("  ", json.dumps({k: res[k] for k in ["bc_no_heuristic_ub", "bc_no_symmetry",
                                                  "brute_force"]}, default=str), flush=True)
     return inst, M, bc, sa
 
@@ -190,9 +185,6 @@ def exp_scaling(sizes, seeds, tl_main=300, tl_alt=120, alt_max_n=14):
                                  heuristic_routes=sa.routes, time_limit=tl_alt)
                 raw.append({**rec, "config": "B&C (no symmetry breaking)", "time": b3.time,
                             "nodes": b3.nodes, "status": b3.status, "obj": b3.obj, "lb": b3.lb})
-                mv, msx, _, mt = milp_lazy(M, time_limit=tl_alt)
-                raw.append({**rec, "config": "HiGHS MILP + lazy (9)", "time": mt, "nodes": None,
-                            "status": msx, "obj": mv, "lb": None})
             print(f"   n={n} seed={s}: B&C {bc.status} {bc.obj} LB={bc.lb:.1f} {bc.time:.1f}s "
                   f"nodes={bc.nodes}; SA {sa.cost}", flush=True)
             write_csv("e5_scaling_raw.csv", raw)
@@ -206,8 +198,6 @@ def exp_scaling(sizes, seeds, tl_main=300, tl_alt=120, alt_max_n=14):
     write_csv("e5_scaling_raw.csv", raw)
     summ = []
     for cfg in dict.fromkeys(r["config"] for r in raw):
-        if cfg == "HiGHS MILP + lazy (9)":
-            pass
         for n in sizes:
             sub = [r for r in raw if r["config"] == cfg and r["n"] == n]
             if not sub:
@@ -216,7 +206,7 @@ def exp_scaling(sizes, seeds, tl_main=300, tl_alt=120, alt_max_n=14):
                          "nodes": st.median(r["nodes"] or 0 for r in sub) if cfg != "Penalty SA only" else None,
                          "solved": sum(r["status"] == "optimal" for r in sub), "runs": len(sub)})
     write_csv("e5_scaling_summary.csv", summ)
-    P.plot_scaling([r for r in summ if r["config"] not in ("Penalty SA only", "HiGHS MILP + lazy (9)")],
+    P.plot_scaling([r for r in summ if r["config"] not in ("Penalty SA only",)],
                    FIG / "e5_scaling.png")
     P.plot_lp_gap(gap_rows, FIG / "e2_lp_gap.png")
     dump("e2_lp_gap.json", gap_rows)

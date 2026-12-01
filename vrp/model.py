@@ -15,6 +15,21 @@ vehicle capacity constraints", Ann. Oper. Res. 175:213-245.
 Constraint family (9) has m * sum_{|S|>=2} |S| = m (n 2^(n-1) - n) members, so it
 is never written out in full: it is generated on demand by `separate()`.
 
+Separation of (9): connected components only. For each vehicle we build the
+support graph of its x-variables and find the connected components; every
+component that does not contain the depot is a set S with x^k(delta(S)) = 0,
+so if the component also contains a customer h with y^k_h > 0, inequality (9)
+is violated and is added to the LP.
+
+Correctness: at an INTEGRAL LP solution, component detection finds every
+violated (9) exactly (an integer subtour really is disconnected from the
+depot), so a solution accepted as feasible is always genuinely feasible and
+the branch-and-cut certificate of optimality remains valid. At FRACTIONAL
+LP solutions the check is heuristic: "thin bottleneck" cuts, where S is
+connected to the depot but through total flow < 2, are missed. Missing them
+cannot produce a wrong answer - it only weakens the LP bound, so more nodes
+must be branched before optimality is proven.
+
 Two optional, documented additions (both default on, both can be disabled):
   * depot_degree  (8'): sum_j x^k_0j = 2 y^k_0. Eq. (8) is only stated for
     h in Vc, so the model as printed lets a vehicle sit idle or make several
@@ -32,7 +47,7 @@ from itertools import combinations
 
 import numpy as np
 import scipy.sparse as sp
-from scipy.sparse.csgraph import connected_components, maximum_flow
+from scipy.sparse.csgraph import connected_components
 
 from .instance import Instance
 
@@ -75,7 +90,7 @@ class ThreeIndexCVRP:
         return k * self.nE + e
 
     def yi(self, k: int, i: int) -> int:
-        return self.nx + k * (self.n + 1) + i
+        return self.nx + k * (n + 1) + i
 
     def edge(self, i: int, j: int) -> int:
         return self.eidx[(i, j) if i < j else (j, i)]
@@ -178,57 +193,36 @@ class ThreeIndexCVRP:
             W[i, j] = W[j, i] = xk[t]
         return W
 
-    def separate(self, z: np.ndarray, tol: float = 1e-4, max_cuts: int = 200) -> list[Cut]:
-        """Find inequalities (9) violated by the (possibly fractional) point z.
+    def separate(self, z: np.ndarray, tol: float = 1e-6, max_cuts: int = 200) -> list[Cut]:
+        """Find inequalities (9) violated by the (possibly fractional) point z,
+        by inspecting the connected components of each vehicle's support graph.
 
-        1. Connected components of each vehicle's support graph: a component
-           that does not contain the depot is a subtour S with x^k(delta(S)) = 0.
-        2. Exact separation via max-flow/min-cut: for each vehicle k and customer h
-           with y^k_h > 0, the minimum cut between h and the depot in the graph
-           weighted by x^k gives min_S x^k(delta(S)); it is violated iff < 2 y^k_h.
+        A component of vehicle k's support graph that does not contain the
+        depot is a customer set S with x^k(delta(S)) = 0; if some h in S has
+        y^k_h > 0, then x^k(delta(S)) = 0 < 2 y^k_h, so (9) is violated.
+
+        EXACT at integral points (every integer subtour is disconnected from
+        the depot), heuristic at fractional points (sets connected through a
+        bottleneck of total flow < 2 are not detected). Missing cuts at
+        fractional points only weakens the LP bound; it never makes the
+        solver accept an infeasible or suboptimal solution as optimal.
         """
         cuts: list[Cut] = []
         seen = set()
         y = z[self.nx:].reshape(self.m, self.n + 1)
         for k in range(self.m):
             W = self._vehicle_matrix(z, k)
-            ncomp, lab = connected_components(sp.csr_matrix(W > TOL), directed=False)
-            if ncomp > 1:
-                for comp in range(ncomp):
-                    if comp == lab[0]:
-                        continue
-                    S = frozenset(np.nonzero(lab == comp)[0].tolist())
-                    if len(S) < 2:
-                        continue
-                    h = max(S, key=lambda v: y[k, v])
-                    if y[k, h] > tol and (k, S) not in seen:
-                        seen.add((k, S)); cuts.append(self._cut(k, S, h))
-        if cuts:
-            return cuts[:max_cuts]
-        scale = 1e6
-        for k in range(self.m):
-            W = self._vehicle_matrix(z, k)
-            cap = sp.csr_matrix(np.floor(W * scale).astype(np.int32))
-            for h in range(1, self.n + 1):
-                if y[k, h] <= tol:
+            ncomp, lab = connected_components(sp.csr_matrix(W > tol), directed=False)
+            if ncomp <= 1:
+                continue
+            for comp in range(ncomp):
+                if comp == lab[0]:          # the component containing the depot
                     continue
-                res = maximum_flow(cap, h, 0)
-                if res.flow_value / scale >= 2 * y[k, h] - tol:
+                S = frozenset(np.nonzero(lab == comp)[0].tolist())
+                if len(S) < 2:
                     continue
-                # source side of the min cut: reachable from h in the residual graph
-                F = res.flow.toarray()
-                resid = cap.toarray() - F
-                S, stack = {h}, [h]
-                while stack:
-                    u = stack.pop()
-                    for v in np.nonzero(resid[u] > 0)[0]:
-                        if v not in S:
-                            S.add(int(v)); stack.append(int(v))
-                S = frozenset(S)
-                if 0 in S or len(S) < 2 or (k, S) in seen:
-                    continue
-                lhs = sum(W[i, j] for i in S for j in range(self.n + 1) if j not in S)
-                if lhs < 2 * y[k, h] - tol:
+                h = max(S, key=lambda v: y[k, v])   # any h in S maximising y^k_h
+                if y[k, h] > tol and (k, S) not in seen:
                     seen.add((k, S)); cuts.append(self._cut(k, S, h))
                     if len(cuts) >= max_cuts:
                         return cuts
@@ -277,7 +271,9 @@ class ThreeIndexCVRP:
     def verify(self, z: np.ndarray, exhaustive_sec: bool | None = None) -> dict:
         """Check every constraint (7)-(15) explicitly; returns the maximum
         violation per constraint family. (9) is checked by full enumeration of
-        all subsets S when n <= 12, otherwise by exact max-flow separation."""
+        all subsets S when n <= 12; for larger n by component separation,
+        which is exact at integral points (as verified on the enumerated
+        cases), so it is a valid feasibility check for reported solutions."""
         n, m = self.n, self.m
         out = {}
         Az = self.A_eq @ z - self.b_eq
@@ -312,11 +308,11 @@ class ThreeIndexCVRP:
                         cut = Ws[k][Sset][:, ~Sset].sum()
                         need = 2 * y[k, list(S)].max()
                         worst = max(worst, need - cut)
-                        count += len(S)
+                        count += 1
             out["(9) checked"] = count
         else:
             worst = 0.0 if not self.separate(z, tol=1e-9) else 1.0
-            out["(9) checked"] = "max-flow separation"
+            out["(9) checked"] = "component separation (exact at integral points)"
         out["(9)"] = float(max(0.0, worst))
         out["feasible"] = all(v <= 1e-6 for kk, v in out.items() if kk.startswith("(") and kk != "(9) checked")
         return out

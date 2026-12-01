@@ -15,12 +15,12 @@ STYLE = {"proc": ("#eef4fc", SERIES[0]), "dec": ("#fdf0ea", SERIES[1]), "term": 
 C, L, R = 0.5, 0.13, 0.87
 B = {
     "start":  (C, 0.955, 0.40, 0.045, "Instance  (V, d, q, Q, m)", "term"),
-    "heur":   (C, 0.870, 0.52, 0.060, "Heuristic upper bound UB:\nClarke-Wright, then penalty SA (SUMT)", "proc"),
+    "heur":   (C, 0.870, 0.52, 0.060, "Heuristic upper bound UB:\npenalty simulated annealing (SUMT)", "proc"),
     "root":   (C, 0.780, 0.52, 0.060, "Root node = LP relaxation of (7),(8),(8'),(10)-(12)\n(integrality dropped: convex polytope)", "proc"),
     "pick":   (C, 0.695, 0.52, 0.045, "Select open node with smallest bound", "proc"),
     "lp":     (C, 0.615, 0.52, 0.045, "Solve node LP by the simplex method", "proc"),
     "prune":  (C, 0.530, 0.44, 0.050, "LP infeasible or ceil(bound) >= UB ?", "dec"),
-    "sep":    (C, 0.440, 0.46, 0.060, "Separate (9) by max-flow / min-cut:\nany violated inequality?", "dec"),
+    "sep":    (C, 0.440, 0.52, 0.060, "Separate (9): connected components of each\nvehicle's support graph — any violated cut?", "dec"),
     "int":    (C, 0.350, 0.40, 0.050, "LP solution integral?", "dec"),
     "branch": (C, 0.260, 0.52, 0.060, "Branch on most fractional y (then x):\nx_j <= floor(v)   |   x_j >= ceil(v)", "proc"),
     "open":   (C, 0.170, 0.44, 0.050, "Open nodes left and time remains?", "dec"),

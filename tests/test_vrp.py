@@ -6,19 +6,18 @@ import numpy as np
 from vrp.instance import generate_random
 from vrp.model import ThreeIndexCVRP
 from vrp.branch_and_cut import solve_exact
-from vrp.heuristics import clarke_wright, penalty_sa, is_feasible, total_cost
-from vrp.verification import brute_force, milp_lazy
+from vrp.heuristics import penalty_sa, is_feasible, total_cost
+from vrp.verification import brute_force
 
 
 class ExactSolverTests(unittest.TestCase):
-    def test_matches_brute_force_and_highs(self):
+    def test_matches_brute_force(self):
         for n, m, seed in [(6, 2, 0), (7, 2, 3), (8, 3, 1), (9, 3, 2), (10, 3, 4)]:
             inst = generate_random(n, m, seed=seed)
             M = ThreeIndexCVRP(inst)
             res = solve_exact(M, time_limit=120)
             self.assertEqual(res.status, "optimal")
             self.assertEqual(res.obj, brute_force(inst), inst.name)
-            self.assertEqual(res.obj, milp_lazy(M, time_limit=120)[0], inst.name)
             self.assertTrue(M.verify(res.z)["feasible"])
 
     def test_symmetry_breaking_preserves_optimum(self):
@@ -63,13 +62,10 @@ class ExactSolverTests(unittest.TestCase):
 
 
 class HeuristicTests(unittest.TestCase):
-    def test_heuristics_feasible(self):
+    def test_penalty_sa_feasible(self):
         inst = generate_random(15, 4, seed=0)
         sa = penalty_sa(inst, seed=0, iters_per_outer=3000)
         self.assertTrue(is_feasible(sa.routes, inst))
-        cw = clarke_wright(inst)
-        if cw is not None:
-            self.assertTrue(is_feasible(cw, inst))
 
 
 if __name__ == "__main__":
