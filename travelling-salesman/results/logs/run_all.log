@@ -1,0 +1,81 @@
+[E1] main instance n=12 seed=0
+{
+ "best-first / most fractional": {
+  "nodes": 7777,
+  "time": 9.648948709014803,
+  "status": "optimal",
+  "first_tour_at_node": 656
+ },
+ "depth-first / most fractional": {
+  "nodes": 12797,
+  "time": 14.687460875022225,
+  "status": "optimal",
+  "first_tour_at_node": 85
+ },
+ "best-first / first-index branching": {
+  "nodes": 6991,
+  "time": 8.396376666991273,
+  "status": "optimal"
+ }
+}
+[E2] scaling
+   n=5 seed=0 best: optimal 256 nodes=17 0.0s
+   n=5 seed=0 depth: optimal 256 nodes=17 0.0s
+   n=5 seed=1 best: optimal 231 nodes=29 0.0s
+   n=5 seed=1 depth: optimal 231 nodes=29 0.0s
+   n=5 seed=2 best: optimal 214 nodes=11 0.0s
+   n=5 seed=2 depth: optimal 214 nodes=17 0.0s
+   n=6 seed=0 best: optimal 269 nodes=31 0.0s
+   n=6 seed=0 depth: optimal 269 nodes=47 0.0s
+   n=6 seed=1 best: optimal 260 nodes=81 0.1s
+   n=6 seed=1 depth: optimal 260 nodes=81 0.1s
+   n=6 seed=2 best: optimal 232 nodes=5 0.0s
+   n=6 seed=2 depth: optimal 232 nodes=5 0.0s
+   n=7 seed=0 best: optimal 288 nodes=91 0.1s
+   n=7 seed=0 depth: optimal 288 nodes=109 0.1s
+   n=7 seed=1 best: optimal 282 nodes=141 0.1s
+   n=7 seed=1 depth: optimal 282 nodes=287 0.2s
+   n=7 seed=2 best: optimal 261 nodes=27 0.0s
+   n=7 seed=2 depth: optimal 261 nodes=41 0.0s
+   n=8 seed=0 best: optimal 308 nodes=81 0.1s
+   n=8 seed=0 depth: optimal 308 nodes=141 0.1s
+   n=8 seed=1 best: optimal 286 nodes=169 0.2s
+   n=8 seed=1 depth: optimal 286 nodes=197 0.2s
+   n=8 seed=2 best: optimal 268 nodes=17 0.0s
+   n=8 seed=2 depth: optimal 268 nodes=47 0.0s
+   n=9 seed=0 best: optimal 312 nodes=363 0.4s
+   n=9 seed=0 depth: optimal 312 nodes=855 0.8s
+   n=9 seed=1 best: optimal 289 nodes=1009 1.0s
+   n=9 seed=1 depth: optimal 289 nodes=5011 4.4s
+   n=9 seed=2 best: optimal 285 nodes=71 0.1s
+   n=9 seed=2 depth: optimal 285 nodes=137 0.1s
+   n=10 seed=0 best: optimal 313 nodes=493 0.5s
+   n=10 seed=0 depth: optimal 313 nodes=1015 1.3s
+   n=10 seed=1 best: optimal 308 nodes=2233 2.6s
+   n=10 seed=1 depth: optimal 308 nodes=3153 3.8s
+   n=10 seed=2 best: optimal 299 nodes=177 0.2s
+   n=10 seed=2 depth: optimal 299 nodes=337 0.3s
+   n=11 seed=0 best: optimal 313 nodes=2819 3.2s
+   n=11 seed=0 depth: optimal 313 nodes=3469 3.9s
+   n=11 seed=1 best: optimal 308 nodes=3233 3.6s
+   n=11 seed=1 depth: optimal 308 nodes=6298 6.3s
+   n=11 seed=2 best: optimal 302 nodes=483 0.5s
+   n=11 seed=2 depth: optimal 302 nodes=1024 1.1s
+   n=12 seed=0 best: optimal 350 nodes=7777 9.8s
+   n=12 seed=0 depth: optimal 350 nodes=12797 15.1s
+   n=12 seed=1 best: optimal 308 nodes=8413 9.9s
+   n=12 seed=1 depth: optimal 308 nodes=24341 27.8s
+   n=12 seed=2 best: optimal 303 nodes=597 0.8s
+   n=12 seed=2 depth: time_limit inf nodes=83042 120.0s
+   n=13 seed=0 best: optimal 351 nodes=3049 3.9s
+   n=13 seed=0 depth: optimal 351 nodes=4246 5.6s
+   n=13 seed=1 best: optimal 320 nodes=5399 7.1s
+   n=13 seed=1 depth: optimal 320 nodes=8203 10.0s
+   n=13 seed=2 best: optimal 306 nodes=279 0.4s
+   n=13 seed=2 depth: optimal 306 nodes=811 1.0s
+   n=14 seed=0 best: optimal 351 nodes=11205 15.4s
+   n=14 seed=0 depth: optimal 351 nodes=24760 31.7s
+   n=14 seed=1 best: optimal 323 nodes=36263 51.1s
+   n=14 seed=1 depth: optimal 323 nodes=37115 49.0s
+   n=14 seed=2 best: optimal 310 nodes=2165 2.9s
+   n=14 seed=2 depth: optimal 310 nodes=6553 8.5s

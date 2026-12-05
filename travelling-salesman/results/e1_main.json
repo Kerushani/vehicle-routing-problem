@@ -1,0 +1,50 @@
+{
+  "instance": "rand-n12-s0",
+  "n": 12,
+  "optimal_length": 350,
+  "tour": [
+    0,
+    8,
+    6,
+    1,
+    11,
+    2,
+    3,
+    4,
+    10,
+    9,
+    5,
+    7
+  ],
+  "held_karp_check": 350,
+  "held_karp_time": 0.02367454199702479,
+  "variables": {
+    "x": 132,
+    "u": 11
+  },
+  "constraints": {
+    "equality": 24,
+    "MTZ": 110
+  },
+  "root_lp_bound": 229.33333333333334,
+  "root_gap_pct": 34.476190476190474,
+  "runs": {
+    "best-first / most fractional": {
+      "nodes": 7777,
+      "time": 9.648948709014803,
+      "status": "optimal",
+      "first_tour_at_node": 656
+    },
+    "depth-first / most fractional": {
+      "nodes": 12797,
+      "time": 14.687460875022225,
+      "status": "optimal",
+      "first_tour_at_node": 85
+    },
+    "best-first / first-index branching": {
+      "nodes": 6991,
+      "time": 8.396376666991273,
+      "status": "optimal"
+    }
+  }
+}
