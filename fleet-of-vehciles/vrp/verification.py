@@ -23,13 +23,11 @@ from .model import ThreeIndexCVRP
 def brute_force(inst: Instance):
     n, m, d, q, Q = inst.n, inst.m, inst.d, inst.demand, inst.Q
     full = 1 << n
-    # demand of each subset
     dem = np.zeros(full, dtype=int)
     for S in range(1, full):
         low = S & -S
         dem[S] = dem[S ^ low] + q[low.bit_length()]
     INF = 10 ** 9
-    # Held-Karp: H[S][j] = shortest path depot -> visits S -> ends at customer j (j in S)
     H = np.full((full, n), INF, dtype=np.int64)
     for j in range(n):
         H[1 << j, j] = d[0, j + 1]
@@ -63,7 +61,7 @@ def brute_force(inst: Instance):
             rest = S ^ low
             T = rest
             best, arg = INF, None
-            while True:          # enumerate subsets of rest; route contains lowest customer
+            while True:       
                 R = T | low
                 if tsp[R] < INF and F[t - 1][S ^ R] < INF:
                     v = tsp[R] + F[t - 1][S ^ R]

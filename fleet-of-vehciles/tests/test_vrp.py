@@ -45,7 +45,6 @@ class ExactSolverTests(unittest.TestCase):
     def test_subtour_is_separated(self):
         inst = generate_random(6, 2, seed=0)
         M = ThreeIndexCVRP(inst)
-        # vehicle 1 serves {1,2,3} with a subtour 1-2-3-1; vehicle 2 serves {4,5,6} via depot
         z = np.zeros(M.N)
         for k in range(2):
             z[M.yi(k, 0)] = 1

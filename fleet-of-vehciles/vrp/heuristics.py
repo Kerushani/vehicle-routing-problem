@@ -50,7 +50,6 @@ def is_feasible(routes: Routes, inst: Instance) -> bool:
             and cust == list(range(1, inst.n + 1)) and violation(routes, inst) == 0)
 
 
-# ---------------------------------------------------------------- construction
 def clarke_wright(inst: Instance) -> Routes | None:
     """Parallel savings algorithm, merging until exactly m routes remain.
     Returns None if capacity prevents reaching m routes."""
@@ -67,7 +66,6 @@ def clarke_wright(inst: Instance) -> Routes | None:
         if ri == rj or load[ri] + load[rj] > Q:
             continue
         A, B = routes[ri], routes[rj]
-        # i and j must be route endpoints; orient so A ends with i and B starts with j
         if A[-1] != i:
             if A[0] == i:
                 A = A[::-1]
@@ -96,7 +94,6 @@ def random_solution(inst: Instance, rng: np.random.Generator) -> Routes:
     return [perm[a:b] for a, b in zip([0] + cuts, cuts + [inst.n])]
 
 
-# ---------------------------------------------------------------- local search
 def _penalized(routes: Routes, inst: Instance, r: float) -> float:
     pen = sum(max(0, l - inst.Q) ** 2 for l in loads(routes, inst.demand))
     return total_cost(routes, inst.d) + r * pen
@@ -161,13 +158,12 @@ def local_search(routes: Routes, inst: Instance, r: float = 1e6,
     return cur, max_iter
 
 
-# ---------------------------------------------------------- simulated annealing
 @dataclass
 class SAResult:
     routes: Routes | None
     cost: float
     time: float
-    history: list = field(default_factory=list)   # (iter, r, T, penalized, cost, violation, best_feasible)
+    history: list = field(default_factory=list) 
 
 
 def _random_move(routes: Routes, rng: np.random.Generator):
@@ -230,7 +226,6 @@ def penalty_sa(inst: Instance, seed: int = 0, init: Routes | None = None,
             if it_global % record_every == 0:
                 hist.append((it_global, r, T, fcur, total_cost(cur, inst.d), violation(cur, inst), best_cost))
             it_global += 1
-        # polish the outer-iteration result with descent before increasing r
         cur, _ = local_search(cur, inst, r=r, rng=rng)
         if violation(cur, inst) == 0 and total_cost(cur, inst.d) < best_cost:
             best, best_cost = [list(x) for x in cur], total_cost(cur, inst.d)

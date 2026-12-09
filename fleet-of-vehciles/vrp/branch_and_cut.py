@@ -1,6 +1,6 @@
 """Exact branch-and-cut for the three-index CVRP model (7)-(15).
 
-Algorithm (see README / report flowchart):
+Algorithm:
 
   0. Upper bound UB from a heuristic (Clarke-Wright + penalty SA), if given.
   1. Root node: LP relaxation of (7),(8),(8'),(10)-(12) with 0 <= x,y <= ub,
@@ -38,7 +38,7 @@ INT_TOL = 1e-6
 
 @dataclass
 class BCResult:
-    status: str                    # "optimal", "time_limit", "node_limit", "infeasible"
+    status: str                    
     obj: float
     z: np.ndarray | None
     routes: list | None
@@ -47,9 +47,9 @@ class BCResult:
     lp_solves: int
     cuts: int
     time: float
-    root_lp_no_sec: float          # LP bound of (7),(8),(10)-(12) without any (9)
-    root_bound: float              # LP bound at root after the cutting-plane loop
-    history: list = field(default_factory=list)  # dicts: time, nodes, lb, ub, lp_solves
+    root_lp_no_sec: float          
+    root_bound: float      
+    history: list = field(default_factory=list) 
 
     @property
     def gap(self) -> float:
@@ -70,7 +70,6 @@ class BranchAndCut:
         self._b_ub = model.b_ub
         self.lp_solves = 0
 
-    # ------------------------------------------------------------------ LP
     def _add_cuts(self, cuts: list[Cut]) -> int:
         new_rows = []
         for c in cuts:
@@ -108,12 +107,10 @@ class BranchAndCut:
                 return z, val
         return z, val
 
-    # --------------------------------------------------------------- branch
     def _branch_var(self, z):
         frac = np.abs(z - np.rint(z))
         ny = frac[self.M.nx:]
         if ny.max() > INT_TOL:
-            # most fractional assignment variable
             score = -np.abs(z[self.M.nx:] - np.floor(z[self.M.nx:]) - 0.5)
             score[ny <= INT_TOL] = -np.inf
             return self.M.nx + int(np.argmax(score))
@@ -123,7 +120,6 @@ class BranchAndCut:
             return int(np.argmax(score))
         return None
 
-    # ----------------------------------------------------------------- main
     def solve(self, ub_init: float = math.inf, z_init: np.ndarray | None = None) -> BCResult:
         t0 = time.perf_counter()
         M = self.M
@@ -135,7 +131,7 @@ class BranchAndCut:
         counter = itertools.count()
         z, bound = self._node_lp(M.lb.copy(), M.ub.copy(), UB)
         root_bound = bound
-        heap = []  # (bound, tiebreak, lb, ub, z)
+        heap = [] 
         nodes = 1
         status = "optimal"
 
@@ -148,9 +144,9 @@ class BranchAndCut:
             if z is None or math.ceil(bound - 1e-6) >= UB:
                 return
             j = self._branch_var(z)
-            if j is None:                      # integral and no violated (9): feasible
+            if j is None:                  
                 extra = M.separate(np.rint(z), tol=1e-9)
-                if extra and self._add_cuts(extra):   # cut-round limit hit: re-queue node
+                if extra and self._add_cuts(extra): 
                     heapq.heappush(heap, (bound, next(counter), lb, ub))
                     return
                 UB, best_z = round(bound), np.rint(z)

@@ -1,4 +1,4 @@
-# Capacitated Vehicle Routing Problem: three-index formulation, exact branch-and-cut
+Capacitated Vehicle Routing Problem: three-index formulation, exact branch-and-cut
 
 SYDE 411 project. Numerical optimization project analyzing the vehicle routing problem.
 

@@ -18,18 +18,16 @@ import numpy as np
 @dataclass
 class Instance:
     name: str
-    coords: np.ndarray          # (n+1, 2), row 0 = depot
-    demand: np.ndarray          # (n+1,), demand[0] = 0
-    Q: int                      # vehicle capacity
-    m: int                      # number of vehicles
-    d: np.ndarray = field(init=False)  # (n+1, n+1) integer cost matrix
+    coords: np.ndarray         
+    demand: np.ndarray    
+    Q: int         
+    m: int        
+    d: np.ndarray = field(init=False)
 
     def __post_init__(self):
         self.coords = np.asarray(self.coords, dtype=float)
         self.demand = np.asarray(self.demand, dtype=int)
         diff = self.coords[:, None, :] - self.coords[None, :, :]
-        # TSPLIB / CVRPLIB EUC_2D convention: nearest-integer Euclidean distance.
-        # Integer costs let branch-and-bound prune with ceil(LP bound).
         self.d = np.rint(np.sqrt((diff ** 2).sum(-1))).astype(int)
         if self.demand[0] != 0:
             raise ValueError("depot demand must be 0")

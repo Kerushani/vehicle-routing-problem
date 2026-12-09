@@ -11,19 +11,6 @@ vehicle capacity constraints", Ann. Oper. Res. 175:213-245.
           x^k_ij in {0,1}   for customer-customer edges                            (13)
           x^k_0j in {0,1,2} for depot edges                                        (14)
           y^k_i  in {0,1}                                                          (15)
-
-Constraint family (9) has m * sum_{|S|>=2} |S| = m (n 2^(n-1) - n) members, so it
-is never written out in full: it is generated on demand by `separate()`.
-
-Two optional, documented additions (both default on, both can be disabled):
-  * depot_degree  (8'): sum_j x^k_0j = 2 y^k_0. Eq. (8) is only stated for
-    h in Vc, so the model as printed lets a vehicle sit idle or make several
-    trips out of the depot. (8') enforces the paper's own problem statement
-    (Sect. 2): "all available vehicles must be used, each performing exactly
-    one route".
-  * symmetry_breaking: y^k_i = 0 for k > i. Vehicles are identical, so every
-    solution has m! equivalent relabelings; ordering routes by their smallest
-    customer index removes them without cutting off any distinct solution.
 """
 from __future__ import annotations
 
