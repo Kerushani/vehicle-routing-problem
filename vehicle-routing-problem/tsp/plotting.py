@@ -1,4 +1,3 @@
-"""Report figures (static PNG)."""
 from __future__ import annotations
 
 import matplotlib
@@ -37,7 +36,6 @@ def plot_tour(inst, tour, length, path):
 
 
 def plot_convergence(results: dict, path):
-    """results: {label: BBResult}. Upper bound (best tour) and lower bound vs nodes processed."""
     fig, ax = plt.subplots(figsize=(6.4, 3.8))
     for k, (label, r) in enumerate(results.items()):
         h = np.array([(a, b, c) for a, b, c, _ in r.history], dtype=float)
@@ -62,7 +60,6 @@ def plot_convergence(results: dict, path):
 
 
 def plot_scaling(summary, path, time_limit):
-    """summary rows: dict(n, search, median_nodes, median_time, solved, runs)."""
     fig, axes = plt.subplots(1, 2, figsize=(8.6, 3.5))
     for k, search in enumerate(["best", "depth"]):
         rows = [r for r in summary if r["search"] == search]

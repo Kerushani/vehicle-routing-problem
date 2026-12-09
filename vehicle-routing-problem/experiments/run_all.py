@@ -96,7 +96,7 @@ def summarize(raw, sizes):
 if __name__ == "__main__":
     FIG.mkdir(parents=True, exist_ok=True)
     import sys
-    if "--summary-only" in sys.argv:      # rebuild summary + figure from the raw CSV
+    if "--summary-only" in sys.argv:
         with open(OUT / "e2_scaling_raw.csv") as f:
             raw = [dict(r, n=int(r["n"]), seed=int(r["seed"]), nodes=int(r["nodes"]),
                         time=float(r["time"])) for r in csv.DictReader(f)]

@@ -26,15 +26,15 @@ INT_TOL = 1e-6
 
 @dataclass
 class BBResult:
-    status: str            # "optimal", or "time_limit" / "node_limit" (then gap > 0 is possible)
+    status: str         
     tour: list | None
-    cost: float            # best tour length found (upper bound)
-    lower_bound: float     # proven lower bound on the optimal length
-    nodes: int             # nodes taken off the list and processed
+    cost: float         
+    lower_bound: float    
+    nodes: int         
     lp_solves: int
-    root_bound: float      # LP relaxation value at the root
+    root_bound: float     
     time: float
-    history: list = field(default_factory=list)  # (nodes, lower_bound, upper_bound, seconds)
+    history: list = field(default_factory=list) 
 
     @property
     def gap(self) -> float:
@@ -45,7 +45,7 @@ def solve_lp(model: MTZModel, x_lb: np.ndarray, x_ub: np.ndarray):
     """LP relaxation at one node. Returns (objective, z), or (None, None) if infeasible."""
     bounds = list(zip(x_lb, x_ub)) + model.u_bounds
     res = linprog(model.c, A_ub=model.A_ub, b_ub=model.b_ub, A_eq=model.A_eq, b_eq=model.b_eq,
-                  bounds=bounds, method="highs-ds")   # dual simplex
+                  bounds=bounds, method="highs-ds") 
     if res.status != 0:
         return None, None
     return res.fun, res.x
@@ -57,9 +57,9 @@ def pick_branch_variable(x: np.ndarray, x_lb: np.ndarray, x_ub: np.ndarray, rule
     free = (frac > INT_TOL) & (x_lb < x_ub)
     if not free.any():
         return None
-    if rule == "most_fractional":       # closest to 0.5: the LP is least sure about it
+    if rule == "most_fractional": 
         return int(np.argmax(np.where(free, frac, -1)))
-    if rule == "first":                 # first fractional index: the naive textbook rule
+    if rule == "first":              
         return int(np.argmax(free))
     raise ValueError(rule)
 
@@ -71,14 +71,12 @@ def branch_and_bound(model: MTZModel, search: str = "best", branching: str = "mo
                'depth' = always expand the most recently created node (depth-first)."""
     t0 = time.perf_counter()
     nx = model.nx
-    counter = itertools.count()          # tie-breaker so the heap never compares arrays
+    counter = itertools.count()       
 
     best_cost, best_z = math.inf, None
     nodes = lp_solves = 0
     history = []
 
-    # An open node is (key, tiebreak, parent_bound, x_lb, x_ub).
-    # Best-first: key = parent's LP bound. Depth-first: key = -depth (deepest first).
     open_nodes = [(0.0, next(counter), -math.inf, np.zeros(nx), np.ones(nx), 0)]
     root_bound = None
     status = "optimal"
@@ -86,7 +84,7 @@ def branch_and_bound(model: MTZModel, search: str = "best", branching: str = "mo
     def global_lower_bound(current: float) -> float:
         rest = min((nd[2] for nd in open_nodes), default=math.inf)
         lb = min(current, rest, best_cost)
-        return math.ceil(lb - 1e-6) if math.isfinite(lb) else lb   # tour lengths are integers
+        return math.ceil(lb - 1e-6) if math.isfinite(lb) else lb
 
     while open_nodes:
         if time.perf_counter() - t0 > time_limit:
@@ -97,9 +95,8 @@ def branch_and_bound(model: MTZModel, search: str = "best", branching: str = "mo
             break
 
         _, _, parent_bound, x_lb, x_ub, depth = heapq.heappop(open_nodes)
-        # The parent's bound is also a valid bound for this child (a child is more constrained).
         if parent_bound > -math.inf and math.ceil(parent_bound - 1e-6) >= best_cost:
-            continue                                          # pruned by bound without an LP
+            continue
 
         nodes += 1
         bound, z = solve_lp(model, x_lb, x_ub)
@@ -107,18 +104,18 @@ def branch_and_bound(model: MTZModel, search: str = "best", branching: str = "mo
         if root_bound is None:
             root_bound = bound if bound is not None else math.inf
 
-        if bound is None:                                     # (a) infeasible: prune
+        if bound is None:                                  
             pass
-        elif math.ceil(bound - 1e-6) >= best_cost:            # (b) cannot beat incumbent: prune
+        elif math.ceil(bound - 1e-6) >= best_cost:        
             pass
         else:
             x = z[:nx]
             j = pick_branch_variable(x, x_lb, x_ub, branching)
-            if j is None:                                     # (c) integral: a new best tour
+            if j is None:                             
                 best_cost, best_z = round(bound), np.round(z, 6)
                 if verbose:
                     print(f"  node {nodes}: new best tour {best_cost}")
-            else:                                             # (d) branch on x_j
+            else:                            
                 for val in (1, 0):
                     lb, ub = x_lb.copy(), x_ub.copy()
                     lb[j] = ub[j] = val
